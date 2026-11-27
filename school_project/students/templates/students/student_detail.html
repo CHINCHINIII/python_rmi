@@ -1,0 +1,14 @@
+<!-- students/templates/students/student_detail.html -->
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+<p>Student Number: {{ student.student_number }}</p>
+<p>Email: {{ student.email }}</p>
+
+<h2>Enrolled Subjects</h2>
+
+<ul>
+    {% for enrollment in enrollments %}
+        <li>{{ enrollment.subject.code }} - {{ enrollment.subject.title }}</li>
+    {% empty %}
+        <li>No subjects enrolled yet.</li>
+    {% endfor %}
+</ul>
