@@ -1,18 +1,3 @@
-"""
-server.py
----------
-Python equivalent of ProductImpl.java, Server.java and ServerImpl.java.
-
-Java RMI  ->  Pyro5 mapping
-  rmiregistry 9000                      ->  Pyro5 Name Server on 127.0.0.1:9000
-  ProductImpl implements Product        ->  class ProductImpl(Product) + @expose
-  UnicastRemoteObject.exportObject(p,0) ->  daemon.register(p)
-  registry.bind("laptop", stub)         ->  ns.register("laptop", uri)
-
-(ServerImpl.java in the original repository is empty, so there is
-nothing extra to translate for it.)
-"""
-
 import threading
 import time
 
